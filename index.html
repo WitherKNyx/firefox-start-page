@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" manifest="./page.appcache">
+    <head>
+        <title>hOwOme page</title>
+        <meta charset="utf-8">
+        <link href="css/style.css" rel="stylesheet" type="text/css">
+        <link rel="icon" href="content/images/favicon.ico">
+    </head>
+
+
+    <body>
+        <!--
+             Header
+        -->
+
+        <div class="wrapper">
+          <div class="header">
+                <ul>date and time.
+                    <li>
+                        <div class="currentTime"><div id="current-time">Time</div></div>
+                        <div class="currentDate"><div id="date">Date</div></div>
+                    </li>
+                </ul>
+                <ul id="weather-section"><div>weather.</div>
+                    <li>
+                        <div class="city"><span id="city">_______</span></div>
+                        <div class="temp"><span id="temperature">______</span></div>
+                        <div class="forecast"><span id="weather">____</span></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!--
+             Logo
+        -->
+
+        <div id="wrapper">
+            <a>
+                <img id="logo" src="content/images/logo.png"/>
+            </a>
+            <div id="next"> <a> next </a> </div>
+        </div>
+
+        <!--
+             Links
+        -->
+
+        <div class="tables">
+            <div class="row">
+                <ul class="col">rens.
+                    <li class="links"><a href="./other.html">
+                        ext</a>/</li>
+                    <li class="links"><a href="https://sis.rpi.edu">
+                        sis</a>/</li>
+                    <li class="links"><a href="https://apex.cct.rpi.edu/apex/f?p=244:16:9476582504070:::RP::&cs=3RwUWekEM2HkTRgGTRouUJhYmeT1PHAGG-PYNJThDccAyZ_u_eQg0PVG92rxdnLbK97epAyb-ww3LQdE5oaNJRA">
+                        dial</a>/</li>
+                    <li class="links"><a href="https://drive.google.com/drive/folders/1-uuFXdmB40ZkY7I8g1vbuT7Sz-zbxX1o">
+                        ds_drv</a>/</li>
+                </ul>
+                <ul class="col"></br>
+                    <li class="links"><a href="https://submitty.cs.rpi.edu/home">
+                        subm</a>/</li>
+                    <li class="links"><a href="https://lms.rpi.edu">
+                        lms</a>/</li>
+                    <li class="links"><a href="https://www.gradescope.com/account">
+                        grdscp</a>/</li>
+                    <li class="links"><a href="https://piazza.com">
+                        piazz</a>/</li>
+                </ul>
+            </div>
+            <div class="row">
+                <ul class="col">streams.
+                    <li class="links"><a href="https://www.hulu.com/">
+                        hulu</a>/</li>
+                    <li class="links"><a href="https://www.netflix.com/browse">
+                        ntflx</a>/</li>
+                    <li class="links"><a href="https://youtube.com/">
+                        youtb</a>/</li>
+                    <li class="links"><a href="https://soundcloud.com/discover">
+                        sncld</a>/</li>
+                </ul>
+                <ul class="col">other.
+                    <li class="links"><a href="https://mail.google.com/mail/u/0/#inbox">
+                        gmail</a>/</li>
+                    <li class="links"><a href="https://drive.google.com/drive/u/0/my-drive">
+                        drive</a>/</li>
+                    <li class="links"><a href="https://discordapp.com/app">
+                        dscrd</a>/</li>
+                    <li class="links"><a href="https://docs.qmk.fm/#/">
+                        qmk_dc</a>/</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="position:absolute; top:0px; left:0px; width:100%; height:99%; z-index:-1;"> 
+            <canvas id="canvas" width=0 height=0 style="width:100%;height:100%;"></canvas>
+        </div>
+        <!--
+             JavaScript
+        -->
+
+        <script src="js/shortcuts.js"></script>
+        <script src="js/index.js"></script>
+        <script src="js/particles.js"></script>
+    </body>
+</html>
