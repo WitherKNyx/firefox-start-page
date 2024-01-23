@@ -54,13 +54,12 @@ function updateDate() {
   let d = now.getDate();
   let m = now.getMonth();
   let y = now.getFullYear();
-  let w = now.getMonth();
 
   if (d.length === 1) d = "0" + d;
   //if (m.length === 1) m = "0"+m;
   if (y.length === 1) y = "0" + y;
 
-  let output = d + " " + months[w] + " " + y;
+  let output = d + " " + months[m] + " " + y;
 
   document.getElementById("date").innerHTML = output;
 }
@@ -69,6 +68,7 @@ function updateDate() {
   Weather
 */
 
+const API_KEY = 'https://api.openweathermap.org/data/2.5/weather?lat=0&lon=0&appid=9f8fa0338f7f072c416f6ab865ddc10e';
 setInterval(getLocationAndWeather, 180000)
 
 var weatherData = {
@@ -76,7 +76,7 @@ var weatherData = {
   weather: document.querySelector("#weather"),
   temperature: document.querySelector("#temperature"),
   temperatureValue: 0,
-  units: "°F"
+  units: "°C"
 };
 
 function roundTemperature(temperature) {
@@ -84,9 +84,20 @@ function roundTemperature(temperature) {
   return temperature;
 }
 
+const makeApiCall = async (url) => {
+    let results = [];
+    try {
+        const resp = await fetch(url);
+        return await resp.json();
+    } catch (error) {
+        console.log(error);
+        return results;
+    }
+}
+
 function getLocationAndWeather() {
   // skip getting weather if cached version and offline.
-  var weather_section = document.getElementById("weather-section"); 
+  var weather_section = document.getElementById("weather-section");
   if (!navigator.onLine) {
     weather_section.children[1].hidden = true
     weather_section.children[0].textContent = "offline."
@@ -97,39 +108,16 @@ function getLocationAndWeather() {
   }
 
 
-  if (window.XMLHttpRequest) {
-    var xhr = new XMLHttpRequest();
-    xhr.addEventListener("load", function() {
-      var response = JSON.parse(xhr.responseText);
-
-      var position = {
-        latitude: response.latitude,
-        longitude: response.longitude
-      };
-      var cityName = response.city;
-
-      var weatherSimpleDescription = response.weather.simple;
-      var weatherDescription = response.weather.description;
-      var weatherTemperature = roundTemperature(response.weather.temperature * 9 / 5 + 32);
-
+  makeApiCall('https://api.ipbase.com/v1/json/').then(loc => {
+    weatherData.city.innerHTML = loc.city + ', ' + loc.region_name;
+    makeApiCall(`https://api.openweathermap.org/data/2.5/weather?lat=${loc.latitude}&lon=${loc.longitude}&appid=${API_KEY}`).then(wthr => {
+      var weatherDescription = wthr.weather[0].description;
+      var weatherTemperature = roundTemperature(wthr.weather[0].temperature);
       weatherData.temperatureValue = weatherTemperature;
-
-      weatherData.city.innerHTML = cityName;
       weatherData.weather.innerHTML = weatherDescription;
       weatherData.temperature.innerHTML = weatherTemperature + weatherData.units;
-    }, false);
-
-    xhr.addEventListener("error", function(err) {
-      // Don't really need an error message for this :/
-      //alert("Could not complete the request");
-      console.log("Could not complete the request to retrieve weather.");
-    }, false);
-
-    xhr.open("GET", "https://fourtonfish.com/tutorials/weather-web-app/getlocationandweather.php?owapikey=e2db5b0453a25a492e87ad8b03046a7c&units=metric", true);
-    xhr.send();
-  } else {
-    alert("Unable to fetch the location and weather data.");
-  }
+    });
+  });
 }
 getLocationAndWeather();
 
