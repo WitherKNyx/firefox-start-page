@@ -112,7 +112,7 @@ function getLocationAndWeather() {
     weatherData.city.innerHTML = loc.city + ', ' + loc.region_name;
     makeApiCall(`https://api.openweathermap.org/data/2.5/weather?lat=${loc.latitude}&lon=${loc.longitude}&appid=${API_KEY}`).then(wthr => {
       var weatherDescription = wthr.weather[0].description;
-      var weatherTemperature = roundTemperature(wthr.weather[0].temperature);
+      var weatherTemperature = roundTemperature(wthr.main.temp - 273.15);
       weatherData.temperatureValue = weatherTemperature;
       weatherData.weather.innerHTML = weatherDescription;
       weatherData.temperature.innerHTML = weatherTemperature + weatherData.units;
