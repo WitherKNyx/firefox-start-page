@@ -68,7 +68,7 @@ function updateDate() {
   Weather
 */
 
-const API_KEY = 'https://api.openweathermap.org/data/2.5/weather?lat=0&lon=0&appid=9f8fa0338f7f072c416f6ab865ddc10e';
+const API_KEY = '9f8fa0338f7f072c416f6ab865ddc10e';
 setInterval(getLocationAndWeather, 180000)
 
 var weatherData = {
